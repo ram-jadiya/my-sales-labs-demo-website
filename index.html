@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>MySales Labs - AI Sales Automation</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#0891B2",
+              "primary-dark": "#0e7490",
+              secondary: "#1E3A8A",
+              accent: "#EA580C",
+              "background-light": "#F9FAFB",
+              "background-dark": "#1F2937",
+              "surface-light": "#ffffff",
+              "surface-dark": "#111827",
+              "text-main": "#1F2937",
+              "text-muted": "#6B7280",
+            },
+            fontFamily: {
+              display: ["Inter", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              "2xl": "1rem",
+              "3xl": "1.5rem",
+              full: "9999px",
+            },
+            boxShadow: {
+              soft: "0 10px 40px -10px rgba(0,0,0,0.08)",
+              elegant:
+                "0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)",
+              glow: "0 0 20px rgba(8, 145, 178, 0.3)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      details > summary {
+        list-style: none;
+      }
+      details > summary::-webkit-details-marker {
+        display: none;
+      }
+      .hero-overlay {
+        background: linear-gradient(
+          90deg,
+          rgba(30, 58, 138, 0.9) 0%,
+          rgba(30, 58, 138, 0.7) 50%,
+          rgba(30, 58, 138, 0.4) 100%
+        );
+      }
+      .elegant-gradient-text {
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        background-image: linear-gradient(135deg, #1e3a8a 0%, #0891b2 100%);
+      }
+      @media (max-width: 1024px) {
+        .hero-overlay {
+          background: linear-gradient(
+            180deg,
+            rgba(30, 58, 138, 0.9) 0%,
+            rgba(30, 58, 138, 0.8) 100%
+          );
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-gray-50 dark:bg-background-dark text-text-main dark:text-gray-100 font-display transition-colors duration-200 antialiased selection:bg-primary/20 selection:text-primary"
+  >
+    <header
+      class="fixed top-0 z-50 w-full transition-all duration-300 bg-white/90 dark:bg-[#1F2937]/95 backdrop-blur-md border-b border-gray-100 dark:border-gray-800"
+    >
+      <div
+        class="mx-auto flex h-24 max-w-7xl items-center justify-between px-6 lg:px-8"
+      >
+        <div class="flex items-center gap-3">
+          <a class="flex items-center gap-2" href="#">
+            <img
+              alt="MySales Labs Logo"
+              class="h-10 w-auto object-contain"
+              src="/mysales-logo.png"
+            />
+          </a>
+        </div>
+        <nav class="hidden gap-10 md:flex">
+          <a
+            class="text-sm font-medium text-gray-500 hover:text-secondary dark:text-gray-300 dark:hover:text-primary transition-colors tracking-wide"
+            href="#features"
+            >Solution</a
+          >
+          <a
+            class="text-sm font-medium text-gray-500 hover:text-secondary dark:text-gray-300 dark:hover:text-primary transition-colors tracking-wide"
+            href="#how-it-works"
+            >Company</a
+          >
+          <a
+            class="text-sm font-medium text-gray-500 hover:text-secondary dark:text-gray-300 dark:hover:text-primary transition-colors tracking-wide"
+            href="#pricing"
+            >Customers</a
+          >
+          <a
+            class="text-sm font-medium text-gray-500 hover:text-secondary dark:text-gray-300 dark:hover:text-primary transition-colors tracking-wide"
+            href="#faq"
+            >Resources</a
+          >
+        </nav>
+        <div class="flex items-center gap-4">
+          <a
+            class="hidden text-sm font-medium text-secondary hover:text-primary dark:text-gray-200 md:block"
+            href="#login"
+            >Log in</a
+          >
+          <a
+            class="flex h-11 items-center justify-center rounded-full bg-secondary px-6 text-sm font-semibold text-white transition-all hover:bg-secondary/90 hover:shadow-lg hover:shadow-secondary/20"
+            href="#demo"
+          >
+            Request Demo
+          </a>
+        </div>
+      </div>
+    </header>
+    <main class="flex flex-col pt-24">
+      <section
+        class="relative h-[90vh] min-h-[700px] w-full overflow-hidden flex items-center"
+      >
+        <div class="absolute inset-0 z-0">
+          <img
+            alt="Modern clean office background"
+            class="w-full h-full object-cover"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOSFHXlbcljsLjGezxCGXiyxvB6w_YQ6HH_lne5fEV7h32z1mvCtaRa9pFCji2YJhKxZntPViIv6un5CUixIbeaH1p7oL0mOl9xozGHp2JsDjBWP9i7Cnts3WP6MrGPyOTvkI5aqOqC1Z7j-rlLlXgQbnkDf2h13tVBQ-XW6R7Gje9Ok7VNVbqHiRK0pm_sa08MHSjMAr7wjmgNRl0_VncZcyAjfRn7uWN4qcCXKCnOKp49hwEbxm4iz5ilOK1qWfGJd42YIc5lGc"
+          />
+        </div>
+        <div class="absolute inset-0 z-10 hero-overlay"></div>
+        <div class="relative z-20 mx-auto max-w-7xl px-6 w-full lg:px-8">
+          <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="flex flex-col gap-8 text-left">
+              <div
+                class="inline-flex w-fit items-center rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-medium uppercase tracking-wider text-white backdrop-blur-sm"
+              >
+                AI-Powered Intelligence
+              </div>
+              <h1
+                class="text-5xl font-light leading-[1.1] tracking-tight text-white sm:text-6xl lg:text-7xl"
+              >
+                Retail Insights <br />
+                <span
+                  class="font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-200 to-white"
+                  >Refined.</span
+                >
+              </h1>
+              <p
+                class="max-w-xl text-lg text-blue-50/90 leading-relaxed font-light"
+              >
+                Elevate your retail strategy with predictive analytics. MySales
+                Labs optimizes inventory and revenue streams, giving you the
+                clarity to outperform global competition without the overhead.
+              </p>
+              <div class="flex flex-col gap-4 sm:flex-row pt-6">
+                <a
+                  class="flex h-14 items-center justify-center rounded-full bg-white px-8 text-base font-bold text-secondary transition-all hover:bg-gray-50 shadow-xl hover:shadow-2xl hover:-translate-y-0.5"
+                  href="#get-started"
+                >
+                  Start Free Trial
+                </a>
+                <a
+                  class="flex h-14 items-center justify-center rounded-full border border-white/30 bg-white/5 px-8 text-base font-medium text-white backdrop-blur-sm transition-all hover:bg-white/10"
+                  href="#demo"
+                >
+                  View Demo
+                </a>
+              </div>
+              <div
+                class="mt-12 flex items-center gap-4 text-sm font-medium text-blue-100"
+              >
+                <div class="flex -space-x-3">
+                  <div
+                    class="h-10 w-10 rounded-full border-2 border-secondary bg-gray-300"
+                    style="
+                      background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAFS7KjjwOypwxHkq60hiVCRkbShS9OzyOpaNmyEXfxuRXx-BmYyoXO9kIPtJY1ZEPEYB0wkSFzyzwcR6uZO34albLlllWuFfX8rjQSGmI3eKyg1_KLhWffs5klBfNYcooaFFL6weDZFFW2WBfbbaHiLkL1UknJ30JPIiZlTvcr87qzLKQeLR2qcodAiUK1wy34g2XYlT4yRprUF3vgmUerdqaUUaEJEMAF7odyVdMybiGD2BILcYiyFGN7Wgw0P7xSprkB1qsuLBU');
+                      background-size: cover;
+                    "
+                  ></div>
+                  <div
+                    class="h-10 w-10 rounded-full border-2 border-secondary bg-gray-300"
+                    style="
+                      background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCt1vsnTErTlV4skV52lpmBkNL0IoSfBazfzwKMY8rVnfjM5EOaXF8Qf5Pu1icuh_enpXdRjCelPst_-jJmyqNgyimrbPRPCZIzR6nL6LTjPqk71BZAu00yfIB6JK2mFjft6VnXvZ_Z46Vb5zI_1YGyq8T67XFL0mpDY6_02MKGfRPeL7l57sgXJmRpFv7Oy38OJ2BogpRmNnVOiPKZrV6WR7-37D8523s0eUqVthhTIizbnS6-1_xR-Ps0V3Kg-ZvVlV3GclmMJ5M');
+                      background-size: cover;
+                    "
+                  ></div>
+                  <div
+                    class="h-10 w-10 rounded-full border-2 border-secondary bg-gray-300 flex items-center justify-center bg-primary text-xs text-white"
+                  >
+                    5k+
+                  </div>
+                </div>
+                Trusted by forward-thinking leaders
+              </div>
+            </div>
+            <div class="hidden lg:block relative">
+              <div
+                class="relative rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-6 shadow-2xl transform rotate-3 hover:rotate-0 transition-all duration-700"
+              >
+                <div
+                  class="absolute -top-10 -right-10 w-32 h-32 bg-accent/30 rounded-full blur-3xl"
+                ></div>
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                  <div
+                    class="h-32 rounded-xl bg-white/5 border border-white/10 p-4"
+                  >
+                    <div class="h-2 w-12 bg-white/20 rounded mb-2"></div>
+                    <div class="text-3xl font-bold text-white">+24%</div>
+                    <div class="text-xs text-blue-200 mt-1">
+                      Monthly Revenue
+                    </div>
+                  </div>
+                  <div
+                    class="h-32 rounded-xl bg-white/5 border border-white/10 p-4 relative overflow-hidden"
+                  >
+                    <div
+                      class="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-primary/40 to-transparent"
+                    ></div>
+                    <div class="h-2 w-12 bg-white/20 rounded mb-2"></div>
+                    <div class="text-3xl font-bold text-white">99%</div>
+                    <div class="text-xs text-blue-200 mt-1">Stock Accuracy</div>
+                  </div>
+                </div>
+                <div
+                  class="h-48 rounded-xl bg-white/5 border border-white/10 p-4"
+                >
+                  <div
+                    class="flex items-end gap-2 h-full pb-2 px-2 justify-between"
+                  >
+                    <div class="w-full bg-white/10 rounded-t h-[40%]"></div>
+                    <div class="w-full bg-white/10 rounded-t h-[60%]"></div>
+                    <div
+                      class="w-full bg-primary/80 rounded-t h-[85%] shadow-[0_0_15px_rgba(8,145,178,0.5)]"
+                    ></div>
+                    <div class="w-full bg-white/10 rounded-t h-[55%]"></div>
+                    <div class="w-full bg-white/10 rounded-t h-[70%]"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        class="border-b border-gray-100 bg-white py-10 dark:border-gray-800 dark:bg-background-dark"
+      >
+        <div class="mx-auto max-w-7xl px-6 text-center lg:px-8">
+          <p
+            class="mb-8 text-xs font-semibold uppercase tracking-[0.2em] text-gray-400"
+          >
+            Powering Leading Brands
+          </p>
+          <div
+            class="flex flex-wrap justify-center items-center gap-x-16 gap-y-8 opacity-50 grayscale hover:grayscale-0 transition-all duration-500"
+          >
+            <h3
+              class="text-xl font-bold text-gray-800 dark:text-white font-display"
+            >
+              ACME Retail
+            </h3>
+            <h3
+              class="text-xl font-bold text-gray-800 dark:text-white font-display"
+            >
+              GlobalTech
+            </h3>
+            <h3
+              class="text-xl font-bold text-gray-800 dark:text-white font-display"
+            >
+              Nebula
+            </h3>
+            <h3
+              class="text-xl font-bold text-gray-800 dark:text-white font-display"
+            >
+              FoxRun Logistics
+            </h3>
+            <h3
+              class="text-xl font-bold text-gray-800 dark:text-white font-display"
+            >
+              CircleItems
+            </h3>
+          </div>
+        </div>
+      </section>
+      <section class="py-32 bg-gray-50 dark:bg-background-dark">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+          <div class="mb-20 text-center max-w-2xl mx-auto">
+            <h2
+              class="text-3xl font-bold leading-tight tracking-tight text-secondary dark:text-white sm:text-4xl"
+            >
+              Eliminate Inefficiency.<br /><span class="text-primary font-light"
+                >Amplify Growth.</span
+              >
+            </h2>
+            <p
+              class="mt-6 text-lg text-text-muted dark:text-gray-400 font-light leading-relaxed"
+            >
+              Stop letting manual processes and disconnected data dictate your
+              potential. We provide the infrastructure for autonomous scaling.
+            </p>
+          </div>
+          <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            <div
+              class="group flex flex-col gap-6 rounded-2xl bg-white p-10 shadow-soft transition-all hover:shadow-elegant hover:-translate-y-1 dark:bg-surface-dark"
+            >
+              <div
+                class="flex size-12 items-center justify-center rounded-lg bg-red-50 text-red-600 dark:bg-red-900/20 dark:text-red-400 group-hover:bg-red-600 group-hover:text-white transition-all duration-300"
+              >
+                <span class="material-symbols-outlined text-2xl">warning</span>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-text-main dark:text-white">
+                  Inventory Chaos
+                </h3>
+                <p
+                  class="mt-3 text-sm text-text-muted dark:text-gray-400 leading-relaxed"
+                >
+                  Overstocking and stockouts create invisible losses, costing up
+                  to 20% of annual revenue through mismanagement.
+                </p>
+              </div>
+            </div>
+            <div
+              class="group flex flex-col gap-6 rounded-2xl bg-white p-10 shadow-soft transition-all hover:shadow-elegant hover:-translate-y-1 dark:bg-surface-dark"
+            >
+              <div
+                class="flex size-12 items-center justify-center rounded-lg bg-orange-50 text-accent dark:bg-orange-900/20 dark:text-orange-400 group-hover:bg-accent group-hover:text-white transition-all duration-300"
+              >
+                <span class="material-symbols-outlined text-2xl">database</span>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-text-main dark:text-white">
+                  Data Silos
+                </h3>
+                <p
+                  class="mt-3 text-sm text-text-muted dark:text-gray-400 leading-relaxed"
+                >
+                  Sales and inventory data trapped in disconnected spreadsheets
+                  creates critical blind spots in your decision making.
+                </p>
+              </div>
+            </div>
+            <div
+              class="group flex flex-col gap-6 rounded-2xl bg-white p-10 shadow-soft transition-all hover:shadow-elegant hover:-translate-y-1 dark:bg-surface-dark"
+            >
+              <div
+                class="flex size-12 items-center justify-center rounded-lg bg-yellow-50 text-yellow-600 dark:bg-yellow-900/20 dark:text-yellow-400 group-hover:bg-yellow-600 group-hover:text-white transition-all duration-300"
+              >
+                <span class="material-symbols-outlined text-2xl"
+                  >trending_down</span
+                >
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-text-main dark:text-white">
+                  Missed Opportunities
+                </h3>
+                <p
+                  class="mt-3 text-sm text-text-muted dark:text-gray-400 leading-relaxed"
+                >
+                  Leads grow cold due to slow manual follow-ups, leaving revenue
+                  on the table for competitors to snatch.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="overflow-hidden bg-white py-32 dark:bg-surface-dark">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+          <div class="grid gap-20 lg:grid-cols-2 lg:items-center">
+            <div class="order-2 lg:order-1 relative">
+              <div
+                class="absolute -inset-4 bg-gradient-to-tr from-secondary/5 to-primary/10 rounded-[2rem] -rotate-2 scale-105"
+              ></div>
+              <div
+                class="relative overflow-hidden rounded-2xl border border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-2xl"
+              >
+                <div
+                  class="bg-gray-50 dark:bg-gray-900/50 border-b border-gray-100 dark:border-gray-700 px-6 py-4 flex items-center gap-2"
+                >
+                  <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                  <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                  <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                </div>
+                <div class="p-8 space-y-6">
+                  <div class="flex items-center justify-between mb-8">
+                    <div>
+                      <div class="text-sm text-gray-500">Total Revenue</div>
+                      <div
+                        class="text-2xl font-bold text-secondary dark:text-white"
+                      >
+                        $124,592.00
+                      </div>
+                    </div>
+                    <div class="text-right">
+                      <div class="text-sm text-gray-500">Optimization</div>
+                      <div
+                        class="text-sm font-bold text-green-500 flex items-center justify-end gap-1"
+                      >
+                        <span class="material-symbols-outlined text-sm"
+                          >arrow_upward</span
+                        >
+                        12.5%
+                      </div>
+                    </div>
+                  </div>
+                  <div class="space-y-3">
+                    <div class="h-2 bg-gray-100 rounded-full overflow-hidden">
+                      <div
+                        class="h-full w-3/4 bg-gradient-to-r from-secondary to-primary rounded-full"
+                      ></div>
+                    </div>
+                    <div class="h-2 bg-gray-100 rounded-full overflow-hidden">
+                      <div
+                        class="h-full w-1/2 bg-gradient-to-r from-secondary to-primary opacity-60 rounded-full"
+                      ></div>
+                    </div>
+                    <div class="h-2 bg-gray-100 rounded-full overflow-hidden">
+                      <div
+                        class="h-full w-5/6 bg-gradient-to-r from-secondary to-primary opacity-80 rounded-full"
+                      ></div>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-2 gap-4 mt-8">
+                    <div class="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                      <div
+                        class="text-secondary dark:text-blue-300 font-bold mb-1"
+                      >
+                        Active SKUs
+                      </div>
+                      <div class="text-2xl font-light">1,420</div>
+                    </div>
+                    <div class="p-4 bg-cyan-50 dark:bg-cyan-900/20 rounded-lg">
+                      <div
+                        class="text-primary dark:text-cyan-300 font-bold mb-1"
+                      >
+                        Stock Level
+                      </div>
+                      <div class="text-2xl font-light">Optimal</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="absolute -bottom-8 -right-8 p-6 bg-white dark:bg-gray-800 rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-gray-100 dark:border-gray-600 max-w-xs animate-bounce"
+                style="animation-duration: 4s"
+              >
+                <div class="flex items-start gap-4">
+                  <div class="rounded-full bg-green-100 p-2 text-green-600">
+                    <span class="material-symbols-outlined">auto_awesome</span>
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-gray-900 dark:text-white">
+                      AI Insight
+                    </h4>
+                    <p class="text-xs text-gray-500 mt-1">
+                      Predicted demand surge for 'Summer Collection'. Automated
+                      reorder initiated.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="order-1 flex flex-col gap-8 lg:order-2">
+              <div>
+                <h2
+                  class="text-4xl font-bold tracking-tight text-secondary dark:text-white sm:text-5xl lg:text-5xl"
+                >
+                  The AI Engine That <br /><span class="elegant-gradient-text"
+                    >Never Sleeps</span
+                  >
+                </h2>
+              </div>
+              <p
+                class="text-lg text-text-muted dark:text-gray-400 font-light leading-relaxed"
+              >
+                MySales Labs unifies your ecosystem into a single source of
+                truth. Our proprietary algorithms predict demand fluctuations,
+                automate complex vendor procurement, and identify your highest
+                value leads instantly.
+              </p>
+              <ul class="flex flex-col gap-5 mt-4">
+                <li class="flex items-start gap-4">
+                  <div
+                    class="flex-shrink-0 flex items-center justify-center size-6 mt-1 rounded-full bg-primary/10 text-primary"
+                  >
+                    <span class="material-symbols-outlined text-[16px]"
+                      >check</span
+                    >
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-text-main dark:text-white">
+                      Real-time Synchronization
+                    </h4>
+                    <p class="text-sm text-text-muted mt-1">
+                      Instant updates across all sales channels.
+                    </p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-4">
+                  <div
+                    class="flex-shrink-0 flex items-center justify-center size-6 mt-1 rounded-full bg-primary/10 text-primary"
+                  >
+                    <span class="material-symbols-outlined text-[16px]"
+                      >check</span
+                    >
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-text-main dark:text-white">
+                      Predictive Forecasting
+                    </h4>
+                    <p class="text-sm text-text-muted mt-1">
+                      AI that learns your seasonal trends.
+                    </p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-4">
+                  <div
+                    class="flex-shrink-0 flex items-center justify-center size-6 mt-1 rounded-full bg-primary/10 text-primary"
+                  >
+                    <span class="material-symbols-outlined text-[16px]"
+                      >check</span
+                    >
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-text-main dark:text-white">
+                      Automated Procurement
+                    </h4>
+                    <p class="text-sm text-text-muted mt-1">
+                      Generate POs before you run out of stock.
+                    </p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="bg-gray-50 py-32 dark:bg-background-dark" id="features">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+          <div class="mb-20 text-center max-w-3xl mx-auto">
+            <h2
+              class="text-3xl font-bold text-secondary dark:text-white sm:text-4xl"
+            >
+              Everything you need to scale
+            </h2>
+            <p
+              class="mt-6 text-lg text-text-muted dark:text-gray-400 font-light"
+            >
+              Robust features built for the modern sales organization.
+            </p>
+          </div>
+          <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            <div
+              class="group relative flex flex-col gap-4 rounded-xl bg-white p-8 shadow-sm transition-all hover:shadow-elegant hover:-translate-y-1 dark:bg-surface-dark border border-transparent hover:border-gray-100 dark:hover:border-gray-800"
+            >
+              <div
+                class="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors"
+              >
+                <span class="material-symbols-outlined">inventory_2</span>
+              </div>
+              <h3 class="text-lg font-bold text-text-main dark:text-white">
+                Smart Inventory
+              </h3>
+              <p
+                class="text-sm text-text-muted dark:text-gray-400 leading-relaxed"
+              >
+                Automatically adjust stock levels based on seasonal trends and
+                historical data.
+              </p>
+            </div>
+            <div
+              class="group relative flex flex-col gap-4 rounded-xl bg-white p-8 shadow-sm transition-all hover:shadow-elegant hover:-translate-y-1 dark:bg-surface-dark border border-transparent hover:border-gray-100 dark:hover:border-gray-800"
+            >
+              <div
+                class="flex size-10 items-center justify-center rounded-lg bg-secondary/10 text-secondary group-hover:bg-secondary group-hover:text-white transition-colors"
+              >
+                <span class="material-symbols-outlined">bolt</span>
+              </div>
+              <h3 class="text-lg font-bold text-text-main dark:text-white">
+                Instant Automation
+              </h3>
+              <p
+                class="text-sm text-text-muted dark:text-gray-400 leading-relaxed"
+              >
+                Trigger workflows for order processing, invoicing, and shipping
+                labels.
+              </p>
+            </div>
+            <div
+              class="group relative flex flex-col gap-4 rounded-xl bg-white p-8 shadow-sm transition-all hover:shadow-elegant hover:-translate-y-1 dark:bg-surface-dark border border-transparent hover:border-gray-100 dark:hover:border-gray-800"
+            >
+              <div
+                class="flex size-10 items-center justify-center rounded-lg bg-accent/10 text-accent group-hover:bg-accent group-hover:text-white transition-colors"
+              >
+                <span class="material-symbols-outlined">monitoring</span>
+              </div>
+              <h3 class="text-lg font-bold text-text-main dark:text-white">
+                Deep Analytics
+              </h3>
+              <p
+                class="text-sm text-text-muted dark:text-gray-400 leading-relaxed"
+              >
+                Visual dashboards that show you exactly where your money is
+                coming from.
+              </p>
+            </div>
+            <div
+              class="group relative flex flex-col gap-4 rounded-xl bg-white p-8 shadow-sm transition-all hover:shadow-elegant hover:-translate-y-1 dark:bg-surface-dark border border-transparent hover:border-gray-100 dark:hover:border-gray-800"
+            >
+              <div
+                class="flex size-10 items-center justify-center rounded-lg bg-teal-50 text-teal-600 group-hover:bg-teal-600 group-hover:text-white transition-colors"
+              >
+                <span class="material-symbols-outlined">hub</span>
+              </div>
+              <h3 class="text-lg font-bold text-text-main dark:text-white">
+                Omnichannel Sync
+              </h3>
+              <p
+                class="text-sm text-text-muted dark:text-gray-400 leading-relaxed"
+              >
+                Sell on Shopify, Amazon, and retail? We keep everything in
+                perfect sync.
+              </p>
+            </div>
+            <div
+              class="group relative flex flex-col gap-4 rounded-xl bg-white p-8 shadow-sm transition-all hover:shadow-elegant hover:-translate-y-1 dark:bg-surface-dark border border-transparent hover:border-gray-100 dark:hover:border-gray-800"
+            >
+              <div
+                class="flex size-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors"
+              >
+                <span class="material-symbols-outlined">security</span>
+              </div>
+              <h3 class="text-lg font-bold text-text-main dark:text-white">
+                Enterprise Security
+              </h3>
+              <p
+                class="text-sm text-text-muted dark:text-gray-400 leading-relaxed"
+              >
+                SOC2 compliant data protection ensuring your business
+                intelligence is safe.
+              </p>
+            </div>
+            <div
+              class="group relative flex flex-col gap-4 rounded-xl bg-white p-8 shadow-sm transition-all hover:shadow-elegant hover:-translate-y-1 dark:bg-surface-dark border border-transparent hover:border-gray-100 dark:hover:border-gray-800"
+            >
+              <div
+                class="flex size-10 items-center justify-center rounded-lg bg-pink-50 text-pink-600 group-hover:bg-pink-600 group-hover:text-white transition-colors"
+              >
+                <span class="material-symbols-outlined">api</span>
+              </div>
+              <h3 class="text-lg font-bold text-text-main dark:text-white">
+                Custom API
+              </h3>
+              <p
+                class="text-sm text-text-muted dark:text-gray-400 leading-relaxed"
+              >
+                Connect any custom tool or legacy ERP system with our robust
+                API.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="bg-white py-32 dark:bg-surface-dark" id="how-it-works">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+          <div class="mb-20 text-center">
+            <h2 class="text-3xl font-bold text-secondary dark:text-white">
+              From Chaos to Clarity
+            </h2>
+          </div>
+          <div class="relative grid gap-12 md:grid-cols-3">
+            <div
+              class="absolute top-10 left-0 hidden h-[1px] w-full bg-gradient-to-r from-transparent via-gray-300 to-transparent dark:via-gray-700 md:block z-0"
+            ></div>
+            <div
+              class="relative z-10 flex flex-col items-center text-center group"
+            >
+              <div
+                class="flex size-20 items-center justify-center rounded-full bg-white border border-gray-100 text-2xl font-bold text-gray-300 dark:bg-surface-dark dark:border-gray-700 shadow-soft group-hover:text-primary group-hover:border-primary/20 transition-all duration-300"
+              >
+                01
+              </div>
+              <h3 class="mt-8 text-lg font-bold text-text-main dark:text-white">
+                Connect Data
+              </h3>
+              <p
+                class="mt-3 max-w-xs text-sm text-text-muted dark:text-gray-400"
+              >
+                One-click integration with your existing CRM and ERP tools.
+              </p>
+            </div>
+            <div
+              class="relative z-10 flex flex-col items-center text-center group"
+            >
+              <div
+                class="flex size-20 items-center justify-center rounded-full bg-white border border-gray-100 text-2xl font-bold text-gray-300 dark:bg-surface-dark dark:border-gray-700 shadow-soft group-hover:text-primary group-hover:border-primary/20 transition-all duration-300"
+              >
+                02
+              </div>
+              <h3 class="mt-8 text-lg font-bold text-text-main dark:text-white">
+                AI Analysis
+              </h3>
+              <p
+                class="mt-3 max-w-xs text-sm text-text-muted dark:text-gray-400"
+              >
+                Our engine scans for inefficiencies and growth opportunities.
+              </p>
+            </div>
+            <div
+              class="relative z-10 flex flex-col items-center text-center group"
+            >
+              <div
+                class="flex size-20 items-center justify-center rounded-full bg-secondary text-2xl font-bold text-white shadow-lg shadow-secondary/30 transform group-hover:scale-105 transition-transform duration-300"
+              >
+                03
+              </div>
+              <h3 class="mt-8 text-lg font-bold text-text-main dark:text-white">
+                Automate &amp; Scale
+              </h3>
+              <p
+                class="mt-3 max-w-xs text-sm text-text-muted dark:text-gray-400"
+              >
+                Turn on autopilot and watch your revenue metrics climb.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="bg-background-light py-24 dark:bg-background-dark">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+          <h2
+            class="text-3xl font-bold text-center mb-16 text-secondary dark:text-white"
+          >
+            Industry Perspectives
+          </h2>
+          <div class="grid gap-8 md:grid-cols-2">
+            <div
+              class="rounded-2xl bg-white p-10 shadow-soft dark:bg-surface-dark relative overflow-hidden"
+            >
+              <span
+                class="material-symbols-outlined absolute top-6 right-6 text-6xl text-gray-100 dark:text-gray-800 -z-0"
+                >format_quote</span
+              >
+              <div class="relative z-10">
+                <div class="flex gap-1 text-accent mb-6 text-xs">
+                  <span class="material-symbols-outlined fill-current text-sm"
+                    >star</span
+                  >
+                  <span class="material-symbols-outlined fill-current text-sm"
+                    >star</span
+                  >
+                  <span class="material-symbols-outlined fill-current text-sm"
+                    >star</span
+                  >
+                  <span class="material-symbols-outlined fill-current text-sm"
+                    >star</span
+                  >
+                  <span class="material-symbols-outlined fill-current text-sm"
+                    >star</span
+                  >
+                </div>
+                <blockquote
+                  class="text-lg font-medium text-text-main dark:text-white italic leading-relaxed"
+                >
+                  "We reduced our stockouts by 85% in the first month. MySales
+                  Labs paid for itself in less than a week. It's an absolute
+                  game changer for our logistics."
+                </blockquote>
+                <div
+                  class="mt-8 flex items-center gap-4 border-t border-gray-100 pt-6 dark:border-gray-800"
+                >
+                  <div
+                    class="size-12 rounded-full bg-gray-200 bg-cover bg-center ring-2 ring-white shadow-md"
+                    data-alt="Headshot of Sarah Johnson"
+                    style="
+                      background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAFS7KjjwOypwxHkq60hiVCRkbShS9OzyOpaNmyEXfxuRXx-BmYyoXO9kIPtJY1ZEPEYB0wkSFzyzwcR6uZO34albLlllWuFfX8rjQSGmI3eKyg1_KLhWffs5klBfNYcooaFFL6weDZFFW2WBfbbaHiLkL1UknJ30JPIiZlTvcr87qzLKQeLR2qcodAiUK1wy34g2XYlT4yRprUF3vgmUerdqaUUaEJEMAF7odyVdMybiGD2BILcYiyFGN7Wgw0P7xSprkB1qsuLBU');
+                    "
+                  ></div>
+                  <div>
+                    <div class="font-bold text-text-main dark:text-white">
+                      Sarah Johnson
+                    </div>
+                    <div
+                      class="text-xs font-semibold text-primary uppercase tracking-wide"
+                    >
+                      COO, TechFlow Inc.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              class="rounded-2xl bg-white p-10 shadow-soft dark:bg-surface-dark relative overflow-hidden"
+            >
+              <span
+                class="material-symbols-outlined absolute top-6 right-6 text-6xl text-gray-100 dark:text-gray-800 -z-0"
+                >format_quote</span
+              >
+              <div class="relative z-10">
+                <div class="flex gap-1 text-accent mb-6 text-xs">
+                  <span class="material-symbols-outlined fill-current text-sm"
+                    >star</span
+                  >
+                  <span class="material-symbols-outlined fill-current text-sm"
+                    >star</span
+                  >
+                  <span class="material-symbols-outlined fill-current text-sm"
+                    >star</span
+                  >
+                  <span class="material-symbols-outlined fill-current text-sm"
+                    >star</span
+                  >
+                  <span class="material-symbols-outlined fill-current text-sm"
+                    >star</span
+                  >
+                </div>
+                <blockquote
+                  class="text-lg font-medium text-text-main dark:text-white italic leading-relaxed"
+                >
+                  "The manual data entry was killing my sales team's morale.
+                  Now, they focus purely on closing deals while MySales Labs
+                  handles the boring stuff."
+                </blockquote>
+                <div
+                  class="mt-8 flex items-center gap-4 border-t border-gray-100 pt-6 dark:border-gray-800"
+                >
+                  <div
+                    class="size-12 rounded-full bg-gray-200 bg-cover bg-center ring-2 ring-white shadow-md"
+                    data-alt="Headshot of Mark Davis"
+                    style="
+                      background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCt1vsnTErTlV4skV52lpmBkNL0IoSfBazfzwKMY8rVnfjM5EOaXF8Qf5Pu1icuh_enpXdRjCelPst_-jJmyqNgyimrbPRPCZIzR6nL6LTjPqk71BZAu00yfIB6JK2mFjft6VnXvZ_Z46Vb5zI_1YGyq8T67XFL0mpDY6_02MKGfRPeL7l57sgXJmRpFv7Oy38OJ2BogpRmNnVOiPKZrV6WR7-37D8523s0eUqVthhTIizbnS6-1_xR-Ps0V3Kg-ZvVlV3GclmMJ5M');
+                    "
+                  ></div>
+                  <div>
+                    <div class="font-bold text-text-main dark:text-white">
+                      Mark Davis
+                    </div>
+                    <div
+                      class="text-xs font-semibold text-primary uppercase tracking-wide"
+                    >
+                      VP of Sales, OmniRetail
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="py-24 bg-white dark:bg-surface-dark">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+          <h2
+            class="text-3xl font-bold mb-12 text-secondary dark:text-white text-center"
+          >
+            Built for your industry
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div
+              class="relative overflow-hidden rounded-2xl h-80 group cursor-pointer shadow-lg"
+            >
+              <div
+                class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+                data-alt="Clothing retail store interior"
+                style="
+                  background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA-Ij3GvxDsUqxXc6-Q6ocqtuAGk5EXfTFmE-uPfFqt-gesAlV5b4k0aCZRqgYrzpKP4YNApSr32E5UgUWaRio41BTIcrqr5bpKYPhUdWnjjnx9YV1pY-68n8ckHNi6z3lN4Y3SQGPlaONmbI_OJymVAFGSMQQqONEYv3cOzqtLB5ohWoB-dKq4C4RgNwgqQeWl9AIp3XXei0bB5DLAKNFa_hGe-gLONcg3ph__3IvGZ8xMNlZfGWQ_14bMkcT-FsUAMDJ6VmPNpFQ');
+                "
+              ></div>
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent transition-opacity"
+              ></div>
+              <div class="absolute bottom-0 left-0 p-8 w-full">
+                <div class="flex items-center gap-2 mb-2 opacity-80">
+                  <span class="material-symbols-outlined text-white text-xl"
+                    >storefront</span
+                  >
+                  <span
+                    class="text-white text-xs font-bold uppercase tracking-wider"
+                    >Solution</span
+                  >
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-2">
+                  Retail &amp; E-commerce
+                </h3>
+                <p
+                  class="text-white/80 text-sm opacity-0 group-hover:opacity-100 transition-all transform translate-y-4 group-hover:translate-y-0 duration-300"
+                >
+                  Seamless inventory sync across all channels
+                </p>
+              </div>
+            </div>
+            <div
+              class="relative overflow-hidden rounded-2xl h-80 group cursor-pointer shadow-lg"
+            >
+              <div
+                class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+                data-alt="Warehouse logistics and shipping boxes"
+                style="
+                  background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBffcdyVpl4EcjbcsuyNlo9KOz7EY01eS0ltL51FB0rF12U7h45Y1945o_3YWv1-vlXdkp26Vi9_3ZnR5K3B4D-6xIADexAx3lZjp0-tNfFRDWAvrGWSodCl-SL7MaVaJxfu-2uHilowxm6piBKLxQt2oRwjyk0Tz_pGiYTNoIF4p55jcDxC4b7bTes5V8-T_AdsXkqka8PZz8944QQbP54m9YwAEOSSerL2L125nreSk4DrI_awKDH9mfckxp2Fy0e-YjBwgMlEGE');
+                "
+              ></div>
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent transition-opacity"
+              ></div>
+              <div class="absolute bottom-0 left-0 p-8 w-full">
+                <div class="flex items-center gap-2 mb-2 opacity-80">
+                  <span class="material-symbols-outlined text-white text-xl"
+                    >local_shipping</span
+                  >
+                  <span
+                    class="text-white text-xs font-bold uppercase tracking-wider"
+                    >Solution</span
+                  >
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-2">Logistics</h3>
+                <p
+                  class="text-white/80 text-sm opacity-0 group-hover:opacity-100 transition-all transform translate-y-4 group-hover:translate-y-0 duration-300"
+                >
+                  Predictive routing and automated procurement
+                </p>
+              </div>
+            </div>
+            <div
+              class="relative overflow-hidden rounded-2xl h-80 group cursor-pointer shadow-lg"
+            >
+              <div
+                class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+                data-alt="Data analytics on computer screens"
+                style="
+                  background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDSVVBNihV8AZt2Xj0M7Tkoxkpn8170lLmosDI4sFoChu0Gi1EHmj323bvwuU4-d_FZ5uAP-5ZelvDGMy5Ate7Tt6q3NhUTCT5439qicIqnt-Hy-FkCv_xOkBkyMaOGWn1nF3Y8iD24DmwI1My3iNsrW4NiAKC0_ReURk5N4es8TstEgGZGh4He3PEk5AFsJgiS5i-ZVU4L01F1LL985B1ivNCLZpModKL1NbvBATt5ajhHRvUt7UnsQ79L2Y3SYbe8cWVa2AF9aIE');
+                "
+              ></div>
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent transition-opacity"
+              ></div>
+              <div class="absolute bottom-0 left-0 p-8 w-full">
+                <div class="flex items-center gap-2 mb-2 opacity-80">
+                  <span class="material-symbols-outlined text-white text-xl"
+                    >cloud_sync</span
+                  >
+                  <span
+                    class="text-white text-xs font-bold uppercase tracking-wider"
+                    >Solution</span
+                  >
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-2">
+                  SaaS &amp; B2B
+                </h3>
+                <p
+                  class="text-white/80 text-sm opacity-0 group-hover:opacity-100 transition-all transform translate-y-4 group-hover:translate-y-0 duration-300"
+                >
+                  Automated lead scoring and CRM updates
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="bg-gray-50 py-32 dark:bg-background-dark" id="pricing">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+          <div class="mb-20 text-center">
+            <h2 class="text-3xl font-bold text-secondary dark:text-white">
+              Transparent Pricing
+            </h2>
+            <p class="mt-4 text-text-muted dark:text-gray-400">
+              Simple plans that grow with you.
+            </p>
+          </div>
+          <div class="grid gap-8 lg:grid-cols-3 lg:items-center">
+            <div
+              class="rounded-2xl border border-gray-200 bg-white p-8 dark:border-gray-700 dark:bg-surface-dark hover:border-gray-300 transition-colors"
+            >
+              <h3 class="text-lg font-medium text-text-main dark:text-white">
+                Starter
+              </h3>
+              <div class="mt-4 flex items-baseline">
+                <span class="text-4xl font-bold text-text-main dark:text-white"
+                  >$49</span
+                >
+                <span class="ml-2 text-sm text-text-muted">/month</span>
+              </div>
+              <p class="mt-4 text-sm text-text-muted">
+                Perfect for small teams starting to automate.
+              </p>
+              <ul class="mt-8 space-y-4">
+                <li
+                  class="flex items-center gap-3 text-sm text-text-main dark:text-gray-300"
+                >
+                  <span
+                    class="material-symbols-outlined text-[20px] text-green-500"
+                    >check</span
+                  >
+                  1,000 SKUs
+                </li>
+                <li
+                  class="flex items-center gap-3 text-sm text-text-main dark:text-gray-300"
+                >
+                  <span
+                    class="material-symbols-outlined text-[20px] text-green-500"
+                    >check</span
+                  >
+                  Basic Analytics
+                </li>
+                <li
+                  class="flex items-center gap-3 text-sm text-text-main dark:text-gray-300"
+                >
+                  <span
+                    class="material-symbols-outlined text-[20px] text-green-500"
+                    >check</span
+                  >
+                  Email Support
+                </li>
+              </ul>
+              <button
+                class="mt-8 w-full rounded-lg border border-gray-200 bg-white py-3 text-sm font-bold text-text-main hover:bg-gray-50 dark:border-gray-600 dark:bg-transparent dark:text-white dark:hover:bg-gray-800 transition-colors"
+              >
+                Start Free Trial
+              </button>
+            </div>
+            <div
+              class="relative rounded-2xl border border-primary/20 bg-white p-8 shadow-elegant dark:bg-surface-dark transform scale-105 z-10"
+            >
+              <div
+                class="absolute -top-4 left-1/2 -translate-x-1/2 rounded-full bg-secondary px-4 py-1 text-xs font-bold uppercase tracking-wide text-white shadow-lg"
+              >
+                Most Popular
+              </div>
+              <h3 class="text-lg font-bold text-secondary dark:text-white">
+                Growth
+              </h3>
+              <div class="mt-4 flex items-baseline">
+                <span class="text-5xl font-bold text-secondary dark:text-white"
+                  >$149</span
+                >
+                <span class="ml-2 text-sm text-text-muted">/month</span>
+              </div>
+              <p class="mt-4 text-sm text-text-muted">
+                For scaling businesses needing power.
+              </p>
+              <ul class="mt-8 space-y-4">
+                <li
+                  class="flex items-center gap-3 text-sm text-text-main dark:text-gray-300"
+                >
+                  <span
+                    class="material-symbols-outlined text-[20px] text-primary"
+                    >check_circle</span
+                  >
+                  Unlimited SKUs
+                </li>
+                <li
+                  class="flex items-center gap-3 text-sm text-text-main dark:text-gray-300"
+                >
+                  <span
+                    class="material-symbols-outlined text-[20px] text-primary"
+                    >check_circle</span
+                  >
+                  Advanced Forecasting
+                </li>
+                <li
+                  class="flex items-center gap-3 text-sm text-text-main dark:text-gray-300"
+                >
+                  <span
+                    class="material-symbols-outlined text-[20px] text-primary"
+                    >check_circle</span
+                  >
+                  Priority Support
+                </li>
+                <li
+                  class="flex items-center gap-3 text-sm text-text-main dark:text-gray-300"
+                >
+                  <span
+                    class="material-symbols-outlined text-[20px] text-primary"
+                    >check_circle</span
+                  >
+                  API Access
+                </li>
+              </ul>
+              <button
+                class="mt-8 w-full rounded-lg bg-secondary py-3 text-sm font-bold text-white shadow-lg shadow-secondary/20 hover:bg-secondary/90 transition-all"
+              >
+                Get Started
+              </button>
+            </div>
+            <div
+              class="rounded-2xl border border-gray-200 bg-white p-8 dark:border-gray-700 dark:bg-surface-dark hover:border-gray-300 transition-colors"
+            >
+              <h3 class="text-lg font-medium text-text-main dark:text-white">
+                Enterprise
+              </h3>
+              <div class="mt-4 flex items-baseline">
+                <span class="text-4xl font-bold text-text-main dark:text-white"
+                  >Custom</span
+                >
+              </div>
+              <p class="mt-4 text-sm text-text-muted">
+                Tailored solutions for large organizations.
+              </p>
+              <ul class="mt-8 space-y-4">
+                <li
+                  class="flex items-center gap-3 text-sm text-text-main dark:text-gray-300"
+                >
+                  <span
+                    class="material-symbols-outlined text-[20px] text-green-500"
+                    >check</span
+                  >
+                  Dedicated Account Manager
+                </li>
+                <li
+                  class="flex items-center gap-3 text-sm text-text-main dark:text-gray-300"
+                >
+                  <span
+                    class="material-symbols-outlined text-[20px] text-green-500"
+                    >check</span
+                  >
+                  Custom Integrations
+                </li>
+                <li
+                  class="flex items-center gap-3 text-sm text-text-main dark:text-gray-300"
+                >
+                  <span
+                    class="material-symbols-outlined text-[20px] text-green-500"
+                    >check</span
+                  >
+                  SLA &amp; 99.9% Uptime
+                </li>
+              </ul>
+              <button
+                class="mt-8 w-full rounded-lg border border-gray-200 bg-white py-3 text-sm font-bold text-text-main hover:bg-gray-50 dark:border-gray-600 dark:bg-transparent dark:text-white dark:hover:bg-gray-800 transition-colors"
+              >
+                Contact Sales
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="py-24 bg-white dark:bg-surface-dark" id="faq">
+        <div class="mx-auto max-w-3xl px-6 lg:px-8">
+          <h2
+            class="text-3xl font-bold text-center mb-16 text-secondary dark:text-white"
+          >
+            Frequently Asked Questions
+          </h2>
+          <div class="space-y-4">
+            <details
+              class="group rounded-lg bg-gray-50 p-6 [&amp;_summary::-webkit-details-marker]:hidden dark:bg-background-dark/50 hover:bg-gray-100 dark:hover:bg-background-dark transition-colors"
+            >
+              <summary
+                class="flex cursor-pointer items-center justify-between gap-1.5 text-text-main dark:text-white"
+              >
+                <h3 class="text-base font-bold">
+                  How long does integration take?
+                </h3>
+                <span
+                  class="material-symbols-outlined transition group-open:rotate-180"
+                  >expand_more</span
+                >
+              </summary>
+              <p
+                class="mt-4 text-sm leading-relaxed text-text-muted dark:text-gray-400"
+              >
+                Most customers are up and running within 24 hours. We connect
+                directly to Shopify, Amazon, and major ERPs via API.
+              </p>
+            </details>
+            <details
+              class="group rounded-lg bg-gray-50 p-6 [&amp;_summary::-webkit-details-marker]:hidden dark:bg-background-dark/50 hover:bg-gray-100 dark:hover:bg-background-dark transition-colors"
+            >
+              <summary
+                class="flex cursor-pointer items-center justify-between gap-1.5 text-text-main dark:text-white"
+              >
+                <h3 class="text-base font-bold">Is my data secure?</h3>
+                <span
+                  class="material-symbols-outlined transition group-open:rotate-180"
+                  >expand_more</span
+                >
+              </summary>
+              <p
+                class="mt-4 text-sm leading-relaxed text-text-muted dark:text-gray-400"
+              >
+                Absolutely. We are SOC2 Type II compliant and use bank-level
+                encryption for all data in transit and at rest.
+              </p>
+            </details>
+            <details
+              class="group rounded-lg bg-gray-50 p-6 [&amp;_summary::-webkit-details-marker]:hidden dark:bg-background-dark/50 hover:bg-gray-100 dark:hover:bg-background-dark transition-colors"
+            >
+              <summary
+                class="flex cursor-pointer items-center justify-between gap-1.5 text-text-main dark:text-white"
+              >
+                <h3 class="text-base font-bold">
+                  Can I upgrade my plan later?
+                </h3>
+                <span
+                  class="material-symbols-outlined transition group-open:rotate-180"
+                  >expand_more</span
+                >
+              </summary>
+              <p
+                class="mt-4 text-sm leading-relaxed text-text-muted dark:text-gray-400"
+              >
+                Yes, you can upgrade or downgrade your plan at any time from
+                your dashboard. Changes take effect immediately.
+              </p>
+            </details>
+            <details
+              class="group rounded-lg bg-gray-50 p-6 [&amp;_summary::-webkit-details-marker]:hidden dark:bg-background-dark/50 hover:bg-gray-100 dark:hover:bg-background-dark transition-colors"
+            >
+              <summary
+                class="flex cursor-pointer items-center justify-between gap-1.5 text-text-main dark:text-white"
+              >
+                <h3 class="text-base font-bold">Do you offer a free trial?</h3>
+                <span
+                  class="material-symbols-outlined transition group-open:rotate-180"
+                  >expand_more</span
+                >
+              </summary>
+              <p
+                class="mt-4 text-sm leading-relaxed text-text-muted dark:text-gray-400"
+              >
+                Yes, we offer a 14-day free trial on our Starter and Growth
+                plans. No credit card required to start.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section
+        class="relative bg-background-light dark:bg-background-dark py-24 sm:py-32"
+      >
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+          <div
+            class="relative overflow-hidden rounded-3xl bg-secondary px-6 py-24 text-center shadow-2xl sm:px-12"
+          >
+            <div
+              class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"
+            ></div>
+            <div
+              class="absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary/40 rounded-full blur-3xl"
+            ></div>
+            <div
+              class="absolute bottom-0 right-0 translate-x-1/2 translate-y-1/2 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl"
+            ></div>
+            <div class="relative z-10">
+              <h2
+                class="mx-auto max-w-2xl text-4xl font-bold text-white tracking-tight"
+              >
+                Ready to optimize your entire operation?
+              </h2>
+              <p class="mx-auto mt-6 max-w-xl text-lg text-blue-100">
+                Join 500+ companies saving time and money with MySales Labs
+                today.
+              </p>
+              <div class="mt-10 flex flex-col sm:flex-row justify-center gap-4">
+                <button
+                  class="flex h-12 items-center justify-center rounded-full bg-white px-8 text-base font-bold text-secondary transition-all hover:bg-gray-100 shadow-lg hover:shadow-xl hover:-translate-y-0.5"
+                >
+                  Start Free Trial
+                </button>
+                <button
+                  class="flex h-12 items-center justify-center rounded-full border border-white/30 bg-white/10 px-8 text-base font-bold text-white transition-all hover:bg-white/20 backdrop-blur-sm"
+                >
+                  Contact Sales
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer
+      class="bg-white pt-24 pb-12 border-t border-gray-100 dark:bg-surface-dark dark:border-gray-800"
+    >
+      <div class="mx-auto max-w-7xl px-6 lg:px-8">
+        <div class="grid gap-12 lg:grid-cols-4">
+          <div class="space-y-6">
+            <div class="flex items-center gap-2">
+              <img
+                alt="MySales Labs Logo Footer"
+                class="h-8 w-auto object-contain"
+                src="mysales-logo.png"
+              />
+            </div>
+            <p
+              class="text-sm text-text-muted max-w-xs dark:text-gray-400 leading-relaxed"
+            >
+              The #1 AI platform for sales automation and inventory
+              optimization. Empowering businesses to grow without limits.
+            </p>
+            <div class="flex gap-4 text-gray-400">
+              <a class="hover:text-primary transition-colors" href="#"
+                ><span class="material-symbols-outlined">public</span></a
+              >
+              <a class="hover:text-primary transition-colors" href="#"
+                ><span class="material-symbols-outlined">share</span></a
+              >
+              <a class="hover:text-primary transition-colors" href="#"
+                ><span class="material-symbols-outlined">rss_feed</span></a
+              >
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-8 lg:col-span-2">
+            <div>
+              <h4 class="font-bold text-text-main dark:text-white mb-6">
+                Product
+              </h4>
+              <ul class="space-y-4 text-sm text-text-muted dark:text-gray-400">
+                <li>
+                  <a class="hover:text-secondary transition-colors" href="#"
+                    >Features</a
+                  >
+                </li>
+                <li>
+                  <a class="hover:text-secondary transition-colors" href="#"
+                    >Pricing</a
+                  >
+                </li>
+                <li>
+                  <a class="hover:text-secondary transition-colors" href="#"
+                    >Enterprise</a
+                  >
+                </li>
+                <li>
+                  <a class="hover:text-secondary transition-colors" href="#"
+                    >Case Studies</a
+                  >
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-bold text-text-main dark:text-white mb-6">
+                Company
+              </h4>
+              <ul class="space-y-4 text-sm text-text-muted dark:text-gray-400">
+                <li>
+                  <a class="hover:text-secondary transition-colors" href="#"
+                    >About</a
+                  >
+                </li>
+                <li>
+                  <a class="hover:text-secondary transition-colors" href="#"
+                    >Blog</a
+                  >
+                </li>
+                <li>
+                  <a class="hover:text-secondary transition-colors" href="#"
+                    >Careers</a
+                  >
+                </li>
+                <li>
+                  <a class="hover:text-secondary transition-colors" href="#"
+                    >Contact</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-bold text-text-main dark:text-white mb-6">
+              Stay Updated
+            </h4>
+            <p class="text-sm text-text-muted mb-4 dark:text-gray-400">
+              Get the latest sales intelligence tips.
+            </p>
+            <div class="flex gap-2">
+              <input
+                class="w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-2 text-sm outline-none focus:border-secondary focus:ring-1 focus:ring-secondary dark:bg-background-dark dark:border-gray-700 dark:text-white"
+                placeholder="Enter email"
+                type="email"
+              />
+              <button
+                class="rounded-lg bg-secondary px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-secondary/90"
+              >
+                Join
+              </button>
+            </div>
+          </div>
+        </div>
+        <div
+          class="mt-16 border-t border-gray-100 pt-8 flex flex-col items-center justify-between gap-6 md:flex-row dark:border-gray-700"
+        >
+          <p class="text-sm text-text-muted dark:text-gray-500">
+            © 2025 MySales Labs. All rights reserved.
+          </p>
+          <div class="flex gap-6 text-sm text-text-muted dark:text-gray-500">
+            <a class="hover:text-secondary transition-colors" href="#"
+              >Privacy Policy</a
+            >
+            <a class="hover:text-secondary transition-colors" href="#"
+              >Terms of Service</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
